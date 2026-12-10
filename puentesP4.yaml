@@ -1,0 +1,55 @@
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: nad-red-serv
+spec:
+  config: '{"cniVersion":"0.3.1","name":"red-serv","type":"bridge","bridge":"br-serv","ipam":{"type":"static"}}'
+---
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: nad-red-troncal
+spec:
+  config: '{"cniVersion":"0.3.1","name":"red-troncal","type":"bridge","bridge":"br-troncal","ipam":{"type":"static"}}'
+---
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: nad-red-izq
+spec:
+  config: '{"cniVersion":"0.3.1","name":"red-izq","type":"bridge","bridge":"br-izq","ipam":{"type":"static"}}'
+---
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: nad-red-der
+spec:
+  config: '{"cniVersion":"0.3.1","name":"red-der","type":"bridge","bridge":"br-der","ipam":{"type":"static"}}'
+---
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: nad-red1
+spec:
+  config: '{"cniVersion":"0.3.1","name":"red1","type":"bridge","bridge":"br-red1","ipam":{"type":"static"}}'
+---
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: nad-red2
+spec:
+  config: '{"cniVersion":"0.3.1","name":"red2","type":"bridge","bridge":"br-red2","ipam":{"type":"static"}}'
+---
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: nad-red3
+spec:
+  config: '{"cniVersion":"0.3.1","name":"red3","type":"bridge","bridge":"br-red3","ipam":{"type":"static"}}'
+---
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: nad-red4
+spec:
+  config: '{"cniVersion":"0.3.1","name":"red4","type":"bridge","bridge":"br-red4","ipam":{"type":"static"}}'
