@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: ajuste-puentes-nodo
+spec:
+  selector:
+    matchLabels:
+      app: ajuste-puentes-nodo
+  template:
+    metadata:
+      labels:
+        app: ajuste-puentes-nodo
+    spec:
+      hostNetwork: true
+      containers:
+      - name: ajustar
+        image: alpine
+        securityContext:
+          privileged: true
+        command:
+        - /bin/sh
+        - -c
+        - >
+          apk add --no-cache iptables >/dev/null 2>&1 || true;
+          sysctl -w net.bridge.bridge-nf-call-iptables=0 >/dev/null 2>&1 || true;
+          iptables -P FORWARD ACCEPT >/dev/null 2>&1 || true;
+          iptables -F FORWARD >/dev/null 2>&1 || true;
+          /bin/sleep infinity
